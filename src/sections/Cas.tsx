@@ -43,9 +43,13 @@ export default function Cas() {
 
       <Carousel carouselOptions={{ loop: true, align: "start" }}>
         <div className="relative">
-          <CarouselMainContainer className="gap-4">
+          {/* Pas de `gap` sur la piste : les diapositives font déjà 100 % de
+              large, et l'écart s'ajoutait à leur largeur au lieu de s'y prendre.
+              La carte débordait alors de l'écran sur téléphone. L'espacement
+              passe par le retrait intérieur de chaque diapositive. */}
+          <CarouselMainContainer>
             {CAS.map((c) => (
-              <SliderMainItem key={c.contexte} className="basis-full pl-0 md:basis-1/2">
+              <SliderMainItem key={c.contexte} className="basis-full p-0 pr-3 md:basis-1/2">
                 <article className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-white p-6 md:p-8">
                   <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-foreground/35">
                     {c.contexte}
