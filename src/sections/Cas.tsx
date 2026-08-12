@@ -41,8 +41,12 @@ export default function Cas() {
         </div>
       </div>
 
-      <Carousel carouselOptions={{ loop: true, align: "start" }}>
-        <div className="relative">
+      {/* `min-w-0` est indispensable : le carrousel est posé dans une grille, et
+          un enfant de grille garde par défaut `min-width: auto`, c'est-à-dire la
+          largeur de son contenu. La piste des diapositives imposait donc 490 px
+          dans un écran de 375 et la carte sortait de la page. */}
+      <Carousel carouselOptions={{ loop: true, align: "start" }} className="w-full min-w-0">
+        <div className="relative w-full min-w-0">
           {/* Pas de `gap` sur la piste : les diapositives font déjà 100 % de
               large, et l'écart s'ajoutait à leur largeur au lieu de s'y prendre.
               La carte débordait alors de l'écran sur téléphone. L'espacement
